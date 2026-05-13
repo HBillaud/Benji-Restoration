@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 
 interface Props {
   onContactClick: () => void;
+  variant?: "default" | "static";
 }
 
 const links = [
@@ -17,15 +18,16 @@ const links = [
   { label: "Projects", href: "/projects" },
 ];
 
-export default function Navbar({ onContactClick }: Props) {
+export default function Navbar({ onContactClick, variant = "default" }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    if (variant === "static") return;
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -35,10 +37,12 @@ export default function Navbar({ onContactClick }: Props) {
   return (
     <>
       <nav
-        className={`fixed top-0 inset-x-0 z-50 flex items-center justify-between transition-all duration-400 ${
-          scrolled
-            ? "bg-brown/95 backdrop-blur-md py-3 px-6 md:px-12"
-            : "bg-gradient-to-b from-brown/70 to-transparent py-5 px-6 md:px-12"
+        className={`z-50 flex items-center justify-between transition-all duration-400 ${
+          variant === "static"
+            ? "relative bg-brown py-4 px-6 md:px-12"
+            : scrolled
+            ? "fixed top-0 inset-x-0 bg-brown/95 backdrop-blur-md py-3 px-6 md:px-12"
+            : "fixed top-0 inset-x-0 bg-gradient-to-b from-brown/70 to-transparent py-5 px-6 md:px-12"
         }`}
       >
         <Link href="/" className="font-heading text-white text-lg tracking-[3px] uppercase font-medium">

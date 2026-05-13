@@ -1,14 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useAnimationsEnabled } from "@/context/animations";
 
 export default function About() {
+  const animated = useAnimationsEnabled();
+
   return (
     <section id="about" className="bg-cream section-padding py-20 md:py-28">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
         {/* Portrait placeholder */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={animated ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8 }}
@@ -21,7 +24,7 @@ export default function About() {
 
         {/* Bio */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
+          initial={animated ? { opacity: 0, x: 30 } : { opacity: 1, x: 0 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, delay: 0.15 }}

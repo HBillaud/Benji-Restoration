@@ -2,16 +2,19 @@
 
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
+import { useAnimationsEnabled } from "@/context/animations";
 
 interface Props {
   onContactClick: () => void;
 }
 
 export default function CTA({ onContactClick }: Props) {
+  const animated = useAnimationsEnabled();
+
   return (
     <section className="bg-brown section-padding py-24 md:py-32 text-center">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={animated ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7 }}

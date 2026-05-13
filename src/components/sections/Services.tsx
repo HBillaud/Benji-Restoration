@@ -2,11 +2,14 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
+import { useAnimationsEnabled } from "@/context/animations";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ServiceIcon from "@/components/ui/Icons";
 import { services } from "@/data/services";
 
 export default function Services() {
+  const animated = useAnimationsEnabled();
+
   return (
     <section id="services" className="bg-brown section-padding py-20 md:py-28">
       <SectionHeading
@@ -19,7 +22,7 @@ export default function Services() {
         {services.map((s, i) => (
           <motion.div
             key={s.tag}
-            initial={{ opacity: 0, y: 24 }}
+            initial={animated ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: i * 0.1, duration: 0.6 }}

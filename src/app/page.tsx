@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimationsProvider } from "@/context/animations";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ContactModal from "@/components/layout/ContactModal";
@@ -17,7 +18,7 @@ export default function HomePage() {
   const closeContact = () => setContactOpen(false);
 
   return (
-    <>
+    <AnimationsProvider storageKey="benji-home">
       <Navbar onContactClick={openContact} />
       <main>
         <Hero onContactClick={openContact} />
@@ -29,6 +30,6 @@ export default function HomePage() {
       </main>
       <Footer onContactClick={openContact} />
       <ContactModal open={contactOpen} onClose={closeContact} />
-    </>
+    </AnimationsProvider>
   );
 }

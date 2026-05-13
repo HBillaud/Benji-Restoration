@@ -2,10 +2,12 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
+import { useAnimationsEnabled } from "@/context/animations";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 
 export default function RecentProjects() {
+  const animated = useAnimationsEnabled();
   const featured = projects.slice(0, 3);
 
   return (
@@ -16,7 +18,7 @@ export default function RecentProjects() {
         {featured.map((p, i) => (
           <motion.div
             key={p.id}
-            initial={{ opacity: 0, y: 24 }}
+            initial={animated ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1, duration: 0.6 }}

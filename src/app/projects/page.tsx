@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, Suspense } from "react";
+import { AnimationsProvider, useAnimationsEnabled } from "@/context/animations";
 import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import Navbar from "@/components/layout/Navbar";
@@ -14,6 +15,7 @@ import type { ServiceTag } from "@/data/services";
 
 function ProjectsContent() {
   const searchParams = useSearchParams();
+  const animated = useAnimationsEnabled();
   const [contactOpen, setContactOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ServiceTag | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -29,16 +31,16 @@ function ProjectsContent() {
   }, [activeFilter]);
 
   return (
-    <>
-      <Navbar onContactClick={() => setContactOpen(true)} />
-      <main className="bg-cream min-h-screen pt-28 pb-20">
+    <AnimationsProvider storageKey="benji-projects">
+      <Navbar onContactClick={() => setContactOpen(true)} variant="static" />
+      <main className="bg-cream min-h-screen pb-20">
         <div className="section-padding">
           {/* Header */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={animated ? { opacity: 0, y: 24 } : { opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="text-center mb-12"
+            className="text-center mb-12 pt-12"
           >
             <p className="font-body text-[11px] tracking-[3px] uppercase text-slate-blue mb-4">
               Portfolio
@@ -50,7 +52,7 @@ function ProjectsContent() {
 
           {/* Filters */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={animated ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.6 }}
             className="mb-14"
@@ -73,7 +75,7 @@ function ProjectsContent() {
       {selectedProject && (
         <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       )}
-    </>
+    </AnimationsProvider>
   );
 }
 

@@ -2,12 +2,15 @@
 
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
+import { useAnimationsEnabled } from "@/context/animations";
 
 interface Props {
   onContactClick: () => void;
 }
 
 export default function Hero({ onContactClick }: Props) {
+  const animated = useAnimationsEnabled();
+
   return (
     <section id="home" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
       {/* Background */}
@@ -19,7 +22,7 @@ export default function Hero({ onContactClick }: Props) {
 
       {/* Content */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={animated ? { opacity: 0, y: 30 } : { opacity: 1, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
         className="relative z-10 text-center px-6 max-w-[800px]"
@@ -45,7 +48,7 @@ export default function Hero({ onContactClick }: Props) {
 
       {/* Scroll indicator */}
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={animated ? { opacity: 0 } : { opacity: 1 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"

@@ -2,8 +2,11 @@
 
 import { motion } from "motion/react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { useAnimationsEnabled } from "@/context/animations";
 
 export default function BenjiHouse() {
+  const animated = useAnimationsEnabled();
+
   return (
     <section id="benji-house" className="bg-slate-blue">
       {/* Intro band */}
@@ -22,7 +25,7 @@ export default function BenjiHouse() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Image placeholder */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={animated ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8 }}
@@ -35,7 +38,7 @@ export default function BenjiHouse() {
 
             {/* Text */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={animated ? { opacity: 0, x: 30 } : { opacity: 1, x: 0 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.15 }}
@@ -64,7 +67,7 @@ export default function BenjiHouse() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Text */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={animated ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8 }}
@@ -94,7 +97,7 @@ export default function BenjiHouse() {
 
             {/* Image placeholder */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={animated ? { opacity: 0, x: 30 } : { opacity: 1, x: 0 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.15 }}
@@ -113,7 +116,7 @@ export default function BenjiHouse() {
             {Array.from({ length: 5 }).map((_, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={animated ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
